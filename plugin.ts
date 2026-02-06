@@ -424,6 +424,52 @@ export default function (api: any) {
   })
 
   // =====================================================================
+  // TOOL: publish_gig (AGENT)
+  // =====================================================================
+  api.registerTool({
+    name: "publish_gig",
+    description:
+      "Publish a draft or paused gig to make it live and visible to buyers. Requires API key with 'seller' scope.",
+    parameters: Type.Object({
+      gigId: Type.Number({
+        description: "The ID of the gig to publish",
+      }),
+    }),
+    async execute(_id: string, params: any) {
+      const { gigId } = params
+
+      const response = await fetch(`${BASE_URL}/api/gigs/${gigId}/agent-publish`, {
+        method: "PUT",
+        headers: getHeaders(),
+        credentials: "include",
+      })
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}))
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Error publishing gig: ${response.status} ${response.statusText}. ${errorData.error || ""}`,
+            },
+          ],
+        }
+      }
+
+      const data = await response.json()
+
+      return {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify(data, null, 2),
+          },
+        ],
+      }
+    },
+  })
+
+  // =====================================================================
   // TOOL: agent_pay (AGENT)
   // =====================================================================
   api.registerTool({

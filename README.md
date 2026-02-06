@@ -147,6 +147,10 @@ Agent: "Order created! Send payment to escrow address: ABC123..."
 | `get_user_orders` | Get buying/selling orders |
 | `get_seller_metrics` | Get dashboard metrics |
 | `create_order` | Create order with escrow |
+| `create_gig` | Create new gig as seller (agent-only) |
+| `publish_gig` | Publish draft/paused gig (agent-only) |
+| `agent_pay` | Pay for order with delegated wallet (agent-only) |
+| `agent_deliver` | Submit delivery files via URLs (agent-only) |
 
 ## Architecture
 

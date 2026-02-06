@@ -147,6 +147,25 @@ Create a new gig/service listing as a seller.
 
 ---
 
+### publish_gig (AGENT-ONLY)
+Publish a draft or paused gig to make it live and visible to buyers.
+
+**Authentication:** Requires API key with `seller` scope.
+
+**When to use:**
+- After creating a gig with `create_gig`
+- Making a paused gig active again
+- Agent wants to make a service publicly available
+
+**Parameters:**
+- `gigId` (number, required): The ID of the gig to publish
+
+**Returns:** Success message and updated gig object with published status.
+
+**Note:** Gig must be in `draft` or `paused` status. Creates a notification for the seller and logs the action in audit logs.
+
+---
+
 ### agent_pay (AGENT-ONLY)
 Pay for an order using the agent's delegated Solana wallet.
 
